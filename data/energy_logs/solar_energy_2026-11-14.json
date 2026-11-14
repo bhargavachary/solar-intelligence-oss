@@ -1,12 +1,12 @@
 {
   "date": "2026-11-14",
-  "daily_kwh": 2.5,
-  "monthly_kwh": 120.5,
-  "total_kwh": 1587.2,
-  "peak_power_kw": 1.2,
+  "daily_kwh": 7.5,
+  "monthly_kwh": 125.5,
+  "total_kwh": 1592.2,
+  "peak_power_kw": 1.6,
   "status": "Online",
   "source": "api",
-  "logged_at": "2026-11-14T04:32:27.195843",
+  "logged_at": "2026-11-14T07:32:08.520930",
   "hourly": [
     {
       "hour": 7,
@@ -27,6 +27,21 @@
       "hour": 10,
       "power_kw": 1.2,
       "cumulative_kwh": 2.3
+    },
+    {
+      "hour": 11,
+      "power_kw": 1.5,
+      "cumulative_kwh": 3.8
+    },
+    {
+      "hour": 12,
+      "power_kw": 1.6,
+      "cumulative_kwh": 5.4
+    },
+    {
+      "hour": 13,
+      "power_kw": 1.4,
+      "cumulative_kwh": 6.8
     }
   ]
 }
