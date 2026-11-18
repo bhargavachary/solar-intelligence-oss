@@ -4,9 +4,9 @@
   "monthly_kwh": 157.3,
   "total_kwh": 1624,
   "peak_power_kw": 0.2,
-  "status": "Online",
+  "status": "Unknown",
   "source": "api",
-  "logged_at": "2026-11-18T10:32:21.600409",
+  "logged_at": "2026-11-18T13:32:18.254653",
   "hourly": [
     {
       "hour": 8,

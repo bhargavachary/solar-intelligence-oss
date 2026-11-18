@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "5.0",
-    "generated_at": "2026-11-18 10:32:18",
+    "generated_at": "2026-11-18 13:32:15",
     "plant_id": "628c63b5-06c3-4b1b-a06a-556e87fd4a81",
     "plant_capacity_kw": 2.32,
     "location": "Berhampur, Odisha",
@@ -16,16 +16,16 @@
     "points": 3,
     "peak_power_kw": 0.2,
     "avg_power_kw": 0.874,
-    "latest_timestamp": "2026-11-18 15:58:11 IST+0530",
-    "latest_power_kw": 0.128,
+    "latest_timestamp": "2026-11-18 17:55:03 IST+0530",
+    "latest_power_kw": 0,
     "latest_daily_yield_kwh": 0.7,
     "latest_monthly_yield_kwh": 157.3,
     "latest_total_yield_kwh": 1624,
     "data_quality_score": 100
   },
   "live": {
-    "timestamp": "2026-11-18 15:58:11 IST+0530",
-    "power_kw": 0.128,
+    "timestamp": "2026-11-18 17:55:03 IST+0530",
+    "power_kw": 0,
     "daily_yield_kwh": 0.7,
     "monthly_yield_kwh": 157.3,
     "total_yield_kwh": 1624,
@@ -33,7 +33,7 @@
     "voltage_v": 0,
     "current_a": 0,
     "temperature_c": 0,
-    "status": "Online"
+    "status": "Unknown"
   },
   "last_7_days": [
     {
@@ -99,7 +99,7 @@
       "current_a": 0,
       "frequency_hz": 0,
       "temperature_c": 0,
-      "status": "Online",
+      "status": "Unknown",
       "portal_loaded": true,
       "portal_validation_score": 100,
       "portal_ocr_excerpt": "",
@@ -118,7 +118,7 @@
       "current_a": 0,
       "frequency_hz": 0,
       "temperature_c": 0,
-      "status": "Online",
+      "status": "Unknown",
       "portal_loaded": true,
       "portal_validation_score": 100,
       "portal_ocr_excerpt": "",
@@ -137,7 +137,7 @@
       "current_a": 0,
       "frequency_hz": 0,
       "temperature_c": 0,
-      "status": "Online",
+      "status": "Unknown",
       "portal_loaded": true,
       "portal_validation_score": 100,
       "portal_ocr_excerpt": "",
@@ -156,16 +156,16 @@
     "health": {
       "overall_score": 92.0,
       "grade": "A+",
-      "uptime_pct": 99.8,
+      "uptime_pct": 0,
       "degradation_pct": 0.5,
       "factors": {
         "performance_ratio": 5.2,
-        "capacity_factor": 5.5,
+        "capacity_factor": 0.0,
         "consistency": 5.7,
         "data_quality": 100
       }
     },
-    "capacity_factor_pct": 5.5,
+    "capacity_factor_pct": 0.0,
     "performance_ratio_pct": 5.2,
     "statistics": {
       "power": {
@@ -262,7 +262,7 @@
     ],
     "power_trend": {
       "ewma": [
-        0.128
+        0
       ],
       "trend_direction": "stable"
     },
