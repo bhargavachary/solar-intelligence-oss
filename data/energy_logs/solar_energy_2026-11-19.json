@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-19",
+  "daily_kwh": 0,
+  "monthly_kwh": 157.3,
+  "total_kwh": 1624,
+  "peak_power_kw": 0,
+  "status": "Unknown",
+  "source": "api",
+  "logged_at": "2026-11-19T01:33:12.078082",
+  "hourly": []
+}
