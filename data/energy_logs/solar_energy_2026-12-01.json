@@ -6,7 +6,7 @@
   "peak_power_kw": 0.9,
   "status": "Fault",
   "source": "api",
-  "logged_at": "2026-12-01T07:40:14.425964",
+  "logged_at": "2026-12-01T10:37:15.536003",
   "hourly": [
     {
       "hour": 8,
