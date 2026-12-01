@@ -4,9 +4,9 @@
   "monthly_kwh": 2.7,
   "total_kwh": 1719.2,
   "peak_power_kw": 0.9,
-  "status": "Fault",
+  "status": "Unknown",
   "source": "api",
-  "logged_at": "2026-12-01T10:37:15.536003",
+  "logged_at": "2026-12-01T13:37:44.554929",
   "hourly": [
     {
       "hour": 8,
