@@ -2,26 +2,26 @@
   "meta": {
     "schema_version": "5.0",
     "generated_at": "2026-12-10 10:34:56",
-    "plant_id": "628c63b5-06c3-4b1b-a06a-556e87fd4a81",
     "plant_capacity_kw": 2.32,
     "location": "Berhampur, Odisha",
     "data_source": "waaree_api",
-    "log_count": 10,
+    "log_count": 203,
     "date_range": {
-      "first": "2026-12-01",
+      "first": "2026-02-14",
       "last": "2026-12-10"
     }
   },
   "summary": {
     "points": 9,
     "peak_power_kw": 1.4,
-    "avg_power_kw": 0.884,
+    "avg_power_kw": 1.044,
     "latest_timestamp": "2026-12-10 16:02:22 IST+0530",
     "latest_power_kw": 0.318,
     "latest_daily_yield_kwh": 9.4,
     "latest_monthly_yield_kwh": 88.4,
     "latest_total_yield_kwh": 1804.9,
-    "data_quality_score": 100
+    "data_quality_score": 100.0,
+    "uptime_pct": 100.0
   },
   "live": {
     "timestamp": "2026-12-10 16:02:22 IST+0530",
@@ -39,57 +39,63 @@
     {
       "date": "2026-12-04",
       "yield_kwh": 8.0,
-      "peak_power_kw": 1.508,
+      "peak_power_kw": 1.4,
       "avg_power_kw": 0.8,
-      "record_count": 12
+      "record_count": 10,
+      "source": "api"
     },
     {
       "date": "2026-12-05",
       "yield_kwh": 9.9,
-      "peak_power_kw": 1.508,
+      "peak_power_kw": 1.5,
       "avg_power_kw": 0.99,
-      "record_count": 12
+      "record_count": 10,
+      "source": "api"
     },
     {
       "date": "2026-12-06",
       "yield_kwh": 9.5,
-      "peak_power_kw": 1.508,
+      "peak_power_kw": 1.3,
       "avg_power_kw": 0.95,
-      "record_count": 12
+      "record_count": 10,
+      "source": "api"
     },
     {
       "date": "2026-12-07",
       "yield_kwh": 9.5,
-      "peak_power_kw": 1.508,
+      "peak_power_kw": 1.4,
       "avg_power_kw": 0.95,
-      "record_count": 12
+      "record_count": 10,
+      "source": "api"
     },
     {
       "date": "2026-12-08",
       "yield_kwh": 10.2,
-      "peak_power_kw": 1.508,
+      "peak_power_kw": 1.4,
       "avg_power_kw": 1.02,
-      "record_count": 12
+      "record_count": 10,
+      "source": "api"
     },
     {
       "date": "2026-12-09",
       "yield_kwh": 10.2,
-      "peak_power_kw": 1.508,
+      "peak_power_kw": 1.5,
       "avg_power_kw": 1.02,
-      "record_count": 12
+      "record_count": 10,
+      "source": "api"
     },
     {
       "date": "2026-12-10",
       "yield_kwh": 9.4,
-      "peak_power_kw": 1.508,
-      "avg_power_kw": 0.94,
-      "record_count": 9
+      "peak_power_kw": 1.4,
+      "avg_power_kw": 1.044,
+      "record_count": 9,
+      "source": "api"
     }
   ],
   "today_records": [
     {
       "timestamp": "2026-12-10 08:30:00",
-      "plant_id": "628c63b5-06c3-4b1b-a06a-556e87fd4a81",
       "current_power_kw": 0.2,
       "daily_yield_kwh": 0.2,
       "monthly_yield_kwh": 88.4,
@@ -108,7 +114,6 @@
     },
     {
       "timestamp": "2026-12-10 09:30:00",
-      "plant_id": "628c63b5-06c3-4b1b-a06a-556e87fd4a81",
       "current_power_kw": 0.6,
       "daily_yield_kwh": 0.8,
       "monthly_yield_kwh": 88.4,
@@ -127,7 +132,6 @@
     },
     {
       "timestamp": "2026-12-10 10:30:00",
-      "plant_id": "628c63b5-06c3-4b1b-a06a-556e87fd4a81",
       "current_power_kw": 1.0,
       "daily_yield_kwh": 1.8,
       "monthly_yield_kwh": 88.4,
@@ -146,7 +150,6 @@
     },
     {
       "timestamp": "2026-12-10 11:30:00",
-      "plant_id": "628c63b5-06c3-4b1b-a06a-556e87fd4a81",
       "current_power_kw": 1.3,
       "daily_yield_kwh": 3.1,
       "monthly_yield_kwh": 88.4,
@@ -165,7 +168,6 @@
     },
     {
       "timestamp": "2026-12-10 12:30:00",
-      "plant_id": "628c63b5-06c3-4b1b-a06a-556e87fd4a81",
       "current_power_kw": 1.4,
       "daily_yield_kwh": 4.5,
       "monthly_yield_kwh": 88.4,
@@ -184,7 +186,6 @@
     },
     {
       "timestamp": "2026-12-10 13:30:00",
-      "plant_id": "628c63b5-06c3-4b1b-a06a-556e87fd4a81",
       "current_power_kw": 1.4,
       "daily_yield_kwh": 5.9,
       "monthly_yield_kwh": 88.4,
@@ -203,7 +204,6 @@
     },
     {
       "timestamp": "2026-12-10 14:30:00",
-      "plant_id": "628c63b5-06c3-4b1b-a06a-556e87fd4a81",
       "current_power_kw": 1.1,
       "daily_yield_kwh": 7.0,
       "monthly_yield_kwh": 88.4,
@@ -222,7 +222,6 @@
     },
     {
       "timestamp": "2026-12-10 15:30:00",
-      "plant_id": "628c63b5-06c3-4b1b-a06a-556e87fd4a81",
       "current_power_kw": 0.9,
       "daily_yield_kwh": 7.9,
       "monthly_yield_kwh": 88.4,
@@ -241,7 +240,6 @@
     },
     {
       "timestamp": "2026-12-10 16:30:00",
-      "plant_id": "628c63b5-06c3-4b1b-a06a-556e87fd4a81",
       "current_power_kw": 0.5,
       "daily_yield_kwh": 8.4,
       "monthly_yield_kwh": 88.4,
@@ -260,47 +258,189 @@
     }
   ],
   "monthly": {
+    "february_2026": {
+      "yield_kwh": 162.0,
+      "days_active": 15,
+      "days_no_data": 0,
+      "peak_power_kw": 2.0
+    },
+    "march_2026": {
+      "yield_kwh": 318.9,
+      "days_active": 30,
+      "days_no_data": 1,
+      "peak_power_kw": 1.8
+    },
+    "april_2026": {
+      "yield_kwh": 39.9,
+      "days_active": 4,
+      "days_no_data": 26,
+      "peak_power_kw": 1.8
+    },
+    "may_2026": {
+      "yield_kwh": 0.0,
+      "days_active": 0,
+      "days_no_data": 31,
+      "peak_power_kw": null
+    },
+    "june_2026": {
+      "yield_kwh": 0.4,
+      "days_active": 1,
+      "days_no_data": 29,
+      "peak_power_kw": 0.3
+    },
+    "july_2026": {
+      "yield_kwh": 150.4,
+      "days_active": 23,
+      "days_no_data": 8,
+      "peak_power_kw": 1.8
+    },
+    "august_2026": {
+      "yield_kwh": 212.9,
+      "days_active": 31,
+      "days_no_data": 0,
+      "peak_power_kw": 1.7
+    },
+    "september_2026": {
+      "yield_kwh": 239.0,
+      "days_active": 29,
+      "days_no_data": 1,
+      "peak_power_kw": 1.8
+    },
+    "october_2026": {
+      "yield_kwh": 249.8,
+      "days_active": 30,
+      "days_no_data": 1,
+      "peak_power_kw": 1.7
+    },
+    "november_2026": {
+      "yield_kwh": 249.8,
+      "days_active": 30,
+      "days_no_data": 0,
+      "peak_power_kw": 1.7
+    },
     "december_2026": {
       "yield_kwh": 88.4,
       "days_active": 10,
-      "peak_power_kw": 1.4
+      "days_no_data": 0,
+      "peak_power_kw": 1.5
     }
   },
   "analytics": {
     "health": {
-      "overall_score": 92.0,
-      "grade": "A+",
-      "uptime_pct": 99.8,
-      "degradation_pct": 0.5,
+      "overall_score": 83.8,
+      "grade": "B",
+      "uptime_pct": 100.0,
+      "degradation_pct": null,
       "factors": {
-        "performance_ratio": 69.9,
-        "capacity_factor": 13.7,
-        "consistency": 26.5,
-        "data_quality": 100
-      }
+        "performance_ratio": 67.9,
+        "capacity_factor": 14.9,
+        "consistency": 67.2,
+        "data_quality": 100.0
+      },
+      "window_days": 30
     },
-    "capacity_factor_pct": 13.7,
-    "performance_ratio_pct": 69.9,
+    "capacity_factor_pct": 14.9,
+    "performance_ratio_pct": 67.9,
     "statistics": {
       "power": {
-        "mean": 0.884,
-        "median": 0.884,
-        "std": 0.5,
-        "q25": 0.354,
-        "q75": 1.238,
-        "min": 0.02,
+        "mean": 0.933,
+        "median": 1.0,
+        "std": 0.4,
+        "q25": 0.55,
+        "q75": 1.35,
+        "min": 0.2,
         "max": 1.4
       },
       "voltage": {
-        "mean": 230.4,
-        "std": 1.7
+        "mean": null,
+        "std": null
       },
       "daily_yield": {
-        "max_observed": 10.2,
-        "expected_today": 8.84
+        "max_observed": 13.2,
+        "expected_today": 8.78
       }
     },
     "daily_progress": [
+      {
+        "date": "2026-11-11",
+        "yield_kwh": 10.6
+      },
+      {
+        "date": "2026-11-12",
+        "yield_kwh": 10.7
+      },
+      {
+        "date": "2026-11-13",
+        "yield_kwh": 7.4
+      },
+      {
+        "date": "2026-11-14",
+        "yield_kwh": 11.0
+      },
+      {
+        "date": "2026-11-15",
+        "yield_kwh": 9.7
+      },
+      {
+        "date": "2026-11-16",
+        "yield_kwh": 9.1
+      },
+      {
+        "date": "2026-11-17",
+        "yield_kwh": 8.8
+      },
+      {
+        "date": "2026-11-18",
+        "yield_kwh": 0.7
+      },
+      {
+        "date": "2026-11-19",
+        "yield_kwh": 2.1
+      },
+      {
+        "date": "2026-11-20",
+        "yield_kwh": 4.7
+      },
+      {
+        "date": "2026-11-21",
+        "yield_kwh": 11.0
+      },
+      {
+        "date": "2026-11-22",
+        "yield_kwh": 10.9
+      },
+      {
+        "date": "2026-11-23",
+        "yield_kwh": 5.0
+      },
+      {
+        "date": "2026-11-24",
+        "yield_kwh": 5.9
+      },
+      {
+        "date": "2026-11-25",
+        "yield_kwh": 7.3
+      },
+      {
+        "date": "2026-11-26",
+        "yield_kwh": 8.2
+      },
+      {
+        "date": "2026-11-27",
+        "yield_kwh": 10.7
+      },
+      {
+        "date": "2026-11-28",
+        "yield_kwh": 10.6
+      },
+      {
+        "date": "2026-11-29",
+        "yield_kwh": 7.8
+      },
+      {
+        "date": "2026-11-30",
+        "yield_kwh": 8.3
+      },
       {
         "date": "2026-12-01",
         "yield_kwh": 2.7
@@ -344,15 +484,23 @@
     ],
     "power_trend": {
       "ewma": [
-        0.318
+        0.2,
+        0.36,
+        0.616,
+        0.89,
+        1.094,
+        1.216,
+        1.17,
+        1.062,
+        0.837
       ],
-      "trend_direction": "stable"
+      "trend_direction": "falling"
     },
     "production_monitoring": {
       "alerts": [],
-      "avg_daily_yield_kwh": 8.84,
+      "avg_daily_yield_kwh": 8.3,
       "peak_power_kw": 1.4,
-      "consistency_score": 26.5
+      "consistency_score": 67.2
     },
     "seasonal_forecast": {
       "annual_kwh": 3320.0,
@@ -385,7 +533,11 @@
         "Dec"
       ],
       "current_month_kwh": 261.0,
-      "monsoon_drop_pct": 32
+      "basis": "reference peak-sun-hours x 0.75"
+    },
+    "anomalies": {
+      "total_count": 0,
+      "no_data_days": []
     }
   }
 }
