@@ -39,7 +39,7 @@ via a reverse-engineered REST API and renders an interactive single-page dashboa
 ┌───────────────────┐       ┌──────────────────┐
 │ data/             │       │ index.html       │
 │  dashboard.json   │──────▶│ (client-side JS) │
-│  energy_logs/     │       │ GitHub Pages     │
+│  energy_logs/     │       │ Cloudflare Pages │
 └───────────────────┘       └──────────────────┘
 ```
 
@@ -64,12 +64,12 @@ via a reverse-engineered REST API and renders an interactive single-page dashboa
 2. Pipeline authenticates via `waaree_api_client.py` (MD5 signature + JWT)
 3. `scraper_api.py` builds schema v5.0 JSON → writes `data/dashboard.json`
 4. `update_data.py` archives daily energy log + updates CSV history
-5. Git push triggers GitHub Pages deploy
+5. `deploy.sh` publishes index.html + data/ to Cloudflare Pages (solar.bhargav.fyi)
 6. `index.html` loads `data/dashboard.json` and renders charts/cards
 
 ## Deployment
 
-- **Hosting**: GitHub Pages (auto-deploy on push to `main`)
+- **Hosting**: Cloudflare Pages at solar.bhargav.fyi, published by `deploy.sh` from the Mac mini job
 - **Data Updates**: Manual via `./update-local.sh` or cron schedule
 - **Local Dev**: `python -m http.server 8080` → `http://localhost:8080`
 
@@ -82,5 +82,5 @@ via a reverse-engineered REST API and renders an interactive single-page dashboa
 | Server | Flask + flask-cors |
 | Dashboard | Vanilla HTML/CSS/JS, Chart.js 4.4 |
 | Fonts | Inter (Google Fonts) |
-| Hosting | GitHub Pages (static) |
+| Hosting | Cloudflare Pages (static, direct upload) |
 | CI/CD | GitHub Actions (Pages deploy) |

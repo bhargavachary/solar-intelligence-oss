@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## 2026-12-20
+
+- Security: TLS certificate verification re-enabled for all Waaree API calls; local Flask API binds to 127.0.0.1 with localhost-only CORS; token cache written 0600.
+- Data: placeholder analytics removed (fixed health score 92/A+, 0.5%/yr degradation, 230.4 V voltage, peak = 0.65 x capacity). New `history_metrics.py` computes health, capacity factor, estimated performance ratio, uptime and data quality from recorded history.
+- Data: daily peak now comes from the hourly profile; zero-yield days without readings are flagged `no_data` (97 days, mostly April to June 2026). Monthly totals now cover the whole history.
+- Privacy: plant ID no longer published in `dashboard.json`.
+- Hosting: dashboard moves to Cloudflare Pages at solar.bhargav.fyi (`deploy.sh`); the refresh runs on the Mac mini (`ops/`). The Actions cron and GitHub Pages workflows are removed; CI runs only manually or for web-UI commits.
+- Docs: README, AGENTS, CLAUDE, SECURITY and Makefile updated (Python 3.10+, 53 tests, correct clone URL).
+
 ## [Unreleased]
 
 ### Added

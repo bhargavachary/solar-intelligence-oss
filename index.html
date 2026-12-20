@@ -17,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
 
     <style>
         /* ═══════════════════════════════════════
@@ -1135,7 +1135,7 @@
                 <div id="status-label" class="status-label">Initializing</div>
                 <div id="status-time" class="status-time">--</div>
             </div>
-            <a class="header-link" href="https://bhargavachary.in/" style="margin-left: 12px;">Home ↗</a>
+            <a class="header-link" href="https://bhargav.fyi/" style="margin-left: 12px;">Home ↗</a>
         </div>
     </header>
 
@@ -2064,7 +2064,7 @@
             else items.push(ico('✨', 'System operating normally'));
 
             // Degradation
-            var deg = (analytics && analytics.health) ? { degradation_pct_year: analytics.health.degradation_pct, note: 'typical for crystalline silicon' } : null;
+            var deg = (analytics && analytics.health && analytics.health.degradation_pct != null) ? { degradation_pct_year: analytics.health.degradation_pct, note: 'estimated from history' } : null;
             if (deg) items.push(ico('🔧', 'Estimated degradation: <strong>~' + deg.degradation_pct_year + '%/yr</strong> — ' + (deg.note || 'industry standard')));
 
             // EWMA forecast
@@ -2114,7 +2114,7 @@
         setText('pb-dq', dq + '%'); document.getElementById('pb-dq-fill').style.width = dq + '%';
         var deg = analytics && analytics.health ? analytics.health.degradation_pct : null;
         if (deg != null) setText('degradation-est', '~' + deg + '%/yr (est.)');
-        else setText('degradation-est', '~0.5%/yr (typical)');
+        else setText('degradation-est', '-- (needs a year of data)');
     }
 
     function updateStats(analytics, records) {

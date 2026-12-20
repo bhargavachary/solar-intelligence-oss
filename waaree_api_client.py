@@ -36,8 +36,6 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 # Suppress SSL warnings for the portal
-import urllib3
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 logger = logging.getLogger("waaree_api")
 
@@ -124,8 +122,11 @@ class WaareeAPIClient:
         if not self.token_file:
             return
         try:
-            with open(self.token_file, "w") as f:
+            tmp = self.token_file + ".tmp"
+            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            with os.fdopen(fd, "w") as f:
                 json.dump({"token": token, "saved_at": datetime.now().isoformat()}, f)
+            os.replace(tmp, self.token_file)
         except OSError:
             pass
 
@@ -156,7 +157,6 @@ class WaareeAPIClient:
                 headers=headers,
                 data=json.dumps(payload),
                 timeout=30,
-                verify=False,
             )
         except requests.exceptions.RequestException as e:
             raise WaareeAPIError(f"Network error on login {path}: {e}") from e
@@ -199,7 +199,6 @@ class WaareeAPIClient:
                 headers=headers,
                 data=json.dumps(body or {}),
                 timeout=30,
-                verify=False,
             )
         except requests.exceptions.RequestException as e:
             raise WaareeAPIError(f"Network error on POST {path}: {e}") from e
@@ -225,7 +224,6 @@ class WaareeAPIClient:
                 headers=headers,
                 params=params,
                 timeout=30,
-                verify=False,
             )
         except requests.exceptions.RequestException as e:
             raise WaareeAPIError(f"Network error on GET {path}: {e}") from e

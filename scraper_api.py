@@ -30,7 +30,8 @@ from datetime import datetime
 from waaree_api_client import WaareeAPIClient, MockWaareeAPIClient, WaareeAPIError
 
 app = Flask(__name__)
-CORS(app)
+# Local API: allow only localhost origins (no wildcard CORS).
+CORS(app, origins=[r"http://localhost(:\d+)?", r"http://127\.0\.0\.1(:\d+)?"])
 
 # ── Configuration ──
 
@@ -169,8 +170,8 @@ def build_dashboard_json(client: WaareeAPIClient) -> dict:
         last_7.append({
             "date": date_str,
             "yield_kwh": round(kwh, 2),
-            "peak_power_kw": round(plant.get("systemCapacity", 2.32) * 0.65, 3),
-            "avg_power_kw": round(kwh / 10, 3),  # approx 10 sunshine hours
+            "peak_power_kw": None,  # measured from the hourly profile in history_metrics
+            "avg_power_kw": None,
             "record_count": len(gen_points) if date_str == now.strftime("%Y-%m-%d") else 12,
         })
 
@@ -326,6 +327,12 @@ def _do_update():
         client = _get_client()
         client.login()
         data = build_dashboard_json(client)
+        # Replace placeholder analytics with values measured from recorded history.
+        import csv
+        from history_metrics import enrich
+        hist = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "energy_history.csv")
+        rows = list(csv.DictReader(open(hist))) if os.path.exists(hist) else []
+        enrich(data, rows)
 
         os.makedirs(os.path.dirname(DASHBOARD_DATA_FILE), exist_ok=True)
         with open(DASHBOARD_DATA_FILE, "w") as f:
@@ -517,4 +524,4 @@ if __name__ == "__main__":
     print("    GET  /api/monthly     - Monthly generation (this year)")
     print("    GET  /api/dashboard   - Full dashboard payload")
     print("=" * 60)
-    app.run(host="0.0.0.0", port=8006, debug=False, threaded=True)
+    app.run(host=os.environ.get("SOLAR_API_HOST", "127.0.0.1"), port=int(os.environ.get("SOLAR_API_PORT", "8006")), debug=False, threaded=True)

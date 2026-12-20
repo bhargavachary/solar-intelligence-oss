@@ -26,6 +26,7 @@ sys.path.insert(0, BASE)
 
 from waaree_api_client import WaareeAPIClient, MockWaareeAPIClient
 from scraper_api import build_dashboard_json
+from history_metrics import classify_row, enrich
 
 
 def load_credentials(custom_path: str | None = None) -> dict:
@@ -60,12 +61,10 @@ def load_credentials(custom_path: str | None = None) -> dict:
     return {}
 
 
-def fetch_dashboard(client, data_dir: str | None = None, dry_run: bool = False):
-    """Fetch all API data and build schema v5.0 dashboard payload."""
-    data = build_dashboard_json(client)
+def write_dashboard(data: dict, data_dir: str | None = None, dry_run: bool = False):
+    """Write the schema v5.0 dashboard payload atomically."""
     target_dir = data_dir or os.path.join(BASE, "data")
     out = os.path.join(target_dir, "dashboard.json")
-    
     if not dry_run:
         os.makedirs(os.path.dirname(out), exist_ok=True)
         tmp_out = out + ".tmp"
@@ -76,6 +75,11 @@ def fetch_dashboard(client, data_dir: str | None = None, dry_run: bool = False):
     else:
         print(f"🔍 [Dry-Run] Schema v5.0 payload generated for {data['meta']['location']} ({len(data)} top-level sections)")
     return data
+
+
+def fetch_dashboard(client, data_dir: str | None = None, dry_run: bool = False):
+    """Fetch API data and write the dashboard (history enrichment happens in main)."""
+    return write_dashboard(build_dashboard_json(client), data_dir=data_dir, dry_run=dry_run)
 
 
 def save_energy_log(data: dict, data_dir: str | None = None, dry_run: bool = False):
@@ -136,8 +140,8 @@ def build_csv(data: dict, data_dir: str | None = None, dry_run: bool = False):
         daily_rows[dt] = {
             "date": dt,
             "yield_kwh": round(day.get("yield_kwh", 0), 2),
-            "peak_power_kw": round(day.get("peak_power_kw", 0), 3),
-            "avg_power_kw": round(day.get("avg_power_kw", 0), 3),
+            "peak_power_kw": "",
+            "avg_power_kw": "",
             "source": "api",
             **empty_hours,
         }
@@ -197,26 +201,10 @@ def build_csv(data: dict, data_dir: str | None = None, dry_run: bool = False):
                     if col in daily_rows.get(dt, {}):
                         daily_rows[dt][col] = round(float(pw), 3)
 
-    # Reconcile peak_power_kw and avg_power_kw from actual measured hourly power if available
-    for dt, row in daily_rows.items():
-        measured_powers = []
-        for col in hour_cols:
-            val = row.get(col)
-            if val is not None and val != "":
-                try:
-                    p = float(val)
-                    if p > 0:
-                        measured_powers.append(p)
-                except (ValueError, TypeError):
-                    pass
-        if measured_powers:
-            actual_peak = max(measured_powers)
-            curr_peak = float(row.get("peak_power_kw", 0) or 0)
-            if actual_peak > curr_peak:
-                row["peak_power_kw"] = round(actual_peak, 3)
-            curr_avg = float(row.get("avg_power_kw", 0) or 0)
-            if curr_avg == 0:
-                row["avg_power_kw"] = round(sum(measured_powers) / len(measured_powers), 3)
+    # Make peak, average and source consistent with the recorded hourly profile.
+    # Days with zero yield and no hourly readings become "no_data", not measured zeros.
+    for dt in list(daily_rows):
+        daily_rows[dt] = classify_row(daily_rows[dt])
 
     # Write sorted atomically
     fieldnames = ["date", "yield_kwh", "peak_power_kw", "avg_power_kw"] + hour_cols + ["source"]
@@ -236,6 +224,7 @@ def build_csv(data: dict, data_dir: str | None = None, dry_run: bool = False):
         print(f"✅ CSV table: {os.path.relpath(csv_path, BASE)} ({len(daily_rows)} days)")
     else:
         print(f"🔍 [Dry-Run] CSV history table prepared ({len(daily_rows)} daily rows across {len(fieldnames)} columns)")
+    return [daily_rows[dt] for dt in sorted(daily_rows)]
 
 
 def git_push():
@@ -249,7 +238,7 @@ def git_push():
     if result.returncode == 0:
         print(f"✅ Committed: {result.stdout.strip().splitlines()[0]}")
         subprocess.run(["git", "push"], check=True)
-        print("✅ Pushed to GitHub — Pages will auto-deploy")
+        print("✅ Pushed source to GitHub (the site itself is released with deploy.sh)")
     else:
         print("ℹ️  No data changes to commit")
 
@@ -261,11 +250,22 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Compute data transformations without writing files to disk")
     parser.add_argument("--credentials", "-c", help="Path to credentials.json file")
     parser.add_argument("--data-dir", help="Target data directory (defaults to project data/)")
+    parser.add_argument("--rebuild", action="store_true", help="No API call: rebuild the CSV and dashboard analytics from recorded history")
     args = parser.parse_args()
 
     print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
     print("  Solar Intelligence — Data Update")
     print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n")
+
+    if args.rebuild:
+        target_dir = args.data_dir or os.path.join(BASE, "data")
+        with open(os.path.join(target_dir, "dashboard.json")) as f:
+            data = json.load(f)
+        rows = build_csv({}, data_dir=args.data_dir, dry_run=args.dry_run)
+        enrich(data, rows)
+        write_dashboard(data, data_dir=args.data_dir, dry_run=args.dry_run)
+        print("\n━━━ Rebuilt from history ━━━")
+        return 0
 
     use_mock = args.mock or os.environ.get("WAAREE_MOCK") == "1"
 
@@ -291,9 +291,11 @@ def main():
             print(f"❌ Login failed: {e}")
             return 1
 
-    data = fetch_dashboard(client, data_dir=args.data_dir, dry_run=args.dry_run)
+    data = build_dashboard_json(client)
     save_energy_log(data, data_dir=args.data_dir, dry_run=args.dry_run)
-    build_csv(data, data_dir=args.data_dir, dry_run=args.dry_run)
+    rows = build_csv(data, data_dir=args.data_dir, dry_run=args.dry_run)
+    enrich(data, rows)
+    write_dashboard(data, data_dir=args.data_dir, dry_run=args.dry_run)
 
     if args.push:
         if args.dry_run:

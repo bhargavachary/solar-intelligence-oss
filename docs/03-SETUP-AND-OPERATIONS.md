@@ -44,7 +44,7 @@ Create `credentials.json` in the project root:
 # Fetch latest data (no push)
 python3 update_data.py
 
-# Fetch + commit + push to GitHub Pages
+# Fetch + commit + push the source (publish separately with: bash deploy.sh)
 python3 update_data.py --push
 
 # Raw API client commands
@@ -79,14 +79,19 @@ python3 -m http.server 8080
 # Open http://localhost:8080
 ```
 
-## Automated Updates (cron)
+## Automated Updates (Mac mini, launchd)
 
-Add to crontab (`crontab -e`):
+The refresh runs on the always-on Mac mini, not on GitHub Actions:
 
-```cron
-# Solar data update every 5 minutes during daylight (6 AM - 7 PM IST)
-*/5 6-19 * * * cd /path/to/solar-intelligence && .venv/bin/python3 update_data.py --push >> update.log 2>&1
+```bash
+# once, by hand: credentials.json in the repo root, and `npx wrangler login`
+bash ops/install-macmini.sh            # installs fyi.bhargav.solar (07:05, 10:05, 13:05, 16:05, 19:05)
+launchctl kickstart -k gui/$(id -u)/fyi.bhargav.solar   # run now
+tail -f ~/Library/Logs/solar-update.log
+bash ops/install-macmini.sh --remove   # uninstall
 ```
+
+Each run: `git pull` -> `update_data.py` -> commit `data/` -> push to `origin` and `public` -> `deploy.sh` (Cloudflare Pages project `bhargavsolar`, custom domain solar.bhargav.fyi).
 
 ## Data Schema (v5.0)
 
@@ -94,13 +99,13 @@ The dashboard reads `data/dashboard.json` with this structure:
 
 ```
 {
-  "meta":           { schema_version, plant_id, capacity, location, data_source }
+  "meta":           { schema_version, capacity, location, data_source, log_count, date_range }
   "summary":        { peak_power, avg_power, latest_timestamp, daily/monthly/total yield }
   "live":           { timestamp, power_kw, daily/monthly/total yield, status }
   "last_7_days":    [ { date, yield_kwh, peak_power, avg_power, record_count } ]
   "today_records":  [ { timestamp, power, yield, status, extraction_method } ]
-  "monthly":        { "month_year": { yield, days_active, peak_power } }
-  "analytics":      { health, statistics, daily_progress, power_trend, seasonal_forecast }
+  "monthly":        { "month_year": { yield, days_active, days_no_data, peak_power } }
+  "analytics":      { health, statistics, daily_progress, power_trend, production_monitoring, anomalies, seasonal_forecast }  (computed in history_metrics.py)
 }
 ```
 

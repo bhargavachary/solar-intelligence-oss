@@ -4,8 +4,9 @@
 > Real-time REST API integration with FoxESS / Waaree Cloud, immutable daily JSON energy archives, and an interactive, client-side dashboard with zero build dependencies.
 
 [![Dashboard](https://img.shields.io/badge/dashboard-live%20vanilla%20JS-brightgreen.svg)](index.html)
-[![API Client](https://img.shields.io/badge/api%20client-Python%203.9%2B-blue.svg)](waaree_api_client.py)
-[![Tests](https://img.shields.io/badge/tests-45%20passed-brightgreen.svg)](tests/)
+[![Live dashboard](https://img.shields.io/badge/live-solar.bhargav.fyi-brightgreen.svg)](https://solar.bhargav.fyi/)
+[![API Client](https://img.shields.io/badge/api%20client-Python%203.10%2B-blue.svg)](waaree_api_client.py)
+[![Tests](https://img.shields.io/badge/tests-53%20passed-brightgreen.svg)](tests/)
 [![Architecture](https://img.shields.io/badge/architecture-Schema%20v5.0-orange.svg)](docs/01-ARCHITECTURE.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -24,10 +25,10 @@ SolarIntelligence provides automated, high-fidelity data collection and analytic
   Solar Intelligence Dashboard (Schema v5.0)
   Plant: 2.32 kW Rooftop PV · Berhampur, Odisha
   ─────────────────────────────────────────────────────────────
-  Current Power:  1.54 kW   ██████████░░░░  (66.3% capacity)
-  Today's Yield:  3.10 kWh  |  Monthly Yield: 43.40 kWh
-  Total Lifetime: 984.3 kWh |  Est. Value:   ₹15.50 (today)
-  Inverter State: Online    |  Data Quality: 100/100
+  Today's Yield:  11.6 kWh  |  Peak (hourly avg): 1.6 kW
+  Month to date:  89.3 kWh  |  Lifetime:          1,556 kWh
+  30-day capacity factor: 15.2%  |  Days with data: 29 of 30
+  (example from 10 Nov 2026)
 ```
 
 ---
@@ -54,9 +55,12 @@ To ensure engineering rigor, this repository explicitly separates measured senso
 |---|---|---|---|
 | `power_kw` | **Measured** | 5–15 min (inverter push) | Instantaneous AC active power reported by the inverter telemetry unit. |
 | `daily_yield_kwh` | **Measured** | Cumulative (daily reset) | Energy accumulator register inside the inverter firmware. |
-| `hourly (h05–h19)` | **Measured** | Hourly aggregated | Hourly energy generation points returned by the FoxESS cloud report API. |
-| `income_inr` | *Computed Estimate* | Per daily update | Calculated as `daily_yield_kwh * 5.0 INR/kWh` (standard Odisha DISCOM grid-tied tariff baseline). Not an official electricity bill statement. |
-| `avg_power_kw` | *Computed* | Daily | Mean active power across active daylight generation hours. |
+| `hourly (h05–h19)` | **Measured** | Hourly aggregated | Energy generated in each clock hour (kWh), which equals the average power over that hour in kW. |
+| `peak_power_kw` | *Derived* | Daily | Highest hourly average power of the day. Blank when no hourly profile was recorded. |
+| `source = no_data` | *Flag* | Daily | Zero yield with no hourly readings: logger or inverter offline. Not a measured zero. |
+| `income_inr` | *Computed Estimate* | Per daily update | Calculated as `daily_yield_kwh * 5.0 INR/kWh`, an assumed flat tariff. Not an official electricity bill statement. |
+| `avg_power_kw` | *Computed* | Daily | Daily energy divided by the number of generating hours. |
+| Health, capacity factor, performance ratio | *Computed* | Rolling 30 days | Calculated from recorded history in `history_metrics.py`. Performance ratio uses reference peak-sun-hours for Berhampur, so it is an estimate. Degradation and string voltage are not shown until they can be measured. |
 | `voltage_v` / `current_a` | *Unavailable* | N/A | Basic cloud API tiers for this residential inverter model omit DC string voltage, DC current, and internal heatsink temperature. These fields report `0` and are not fabricated. |
 
 > [!IMPORTANT]
@@ -107,7 +111,7 @@ To ensure engineering rigor, this repository explicitly separates measured senso
                                ▼
 ┌─────────────────────────────────────────────────────────────┐
 │                     Dashboard (index.html)                  │
-│       Served via GitHub Pages or local HTTP server          │
+│   Published to Cloudflare Pages (solar.bhargav.fyi)        │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -131,14 +135,14 @@ signature = hashlib.md5(
 ## 6. Quick Start & Setup
 
 ### Prerequisites
-- Python 3.9+ (`pip install -r requirements.txt`)
+- Python 3.10+ (`pip install -r requirements.txt`)
 - Modern web browser
 
 ### Local Development Setup
 
 ```bash
-git clone https://github.com/bhargavachary/solar-intelligence.git
-cd solar-intelligence
+git clone https://github.com/bhargavachary/solar-intelligence-oss.git
+cd solar-intelligence-oss
 pip install -r requirements.txt
 ```
 
@@ -147,7 +151,7 @@ pip install -r requirements.txt
 The repository includes a self-documenting `Makefile` for developer hygiene:
 
 ```bash
-make test    # Run full unit test suite (45 tests across schema, math, API)
+make test    # Run full unit test suite (53 tests across schema, math, analytics, API)
 make lint    # Validate Python bytecode compilation across all modules
 make demo    # Run update pipeline with simulated telemetry (zero credentials required)
 make serve   # Launch local dashboard server on http://localhost:8080
@@ -201,6 +205,12 @@ python3 update_data.py
 python3 update_data.py
 ```
 
+### Automation and publishing
+
+- A launchd job on the Mac mini runs `ops/run-update.sh` five times a day (07:05, 10:05, 13:05, 16:05, 19:05 IST): fetch, update `data/`, commit, push, then `deploy.sh` publishes `index.html` and `data/` to Cloudflare Pages at **https://solar.bhargav.fyi/**. Install with `bash ops/install-macmini.sh`.
+- GitHub Actions does not run the refresh or the deploy. CI runs only on manual dispatch or commits made in the GitHub web UI; run `make test` locally before pushing.
+- `python3 update_data.py --rebuild` recomputes the CSV and dashboard analytics from recorded history without calling the API.
+
 ---
 
 ## 7. Limitations & Known Boundaries
@@ -208,6 +218,7 @@ python3 update_data.py
 1. **Authentication Token Lifecycle:** JWT session tokens expire approximately every 2 hours. The client automatically refreshes tokens on expiration.
 2. **Reverse-Engineered Endpoints:** FoxESS Cloud portal changes may require header updates. Current implementation tracks the standard `5245784` client identifier.
 3. **Sensor Granularity:** Cloud polling is restricted to reasonable intervals (5–15 minutes) to avoid vendor rate-limiting.
+4. **Outages:** April to June 2026 has long runs of `no_data` days (logger or inverter offline). Monthly totals for those months are incomplete, not low generation.
 
 ---
 

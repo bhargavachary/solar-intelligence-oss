@@ -2,9 +2,10 @@ name: Continuous Integration
 
 on:
   push:
-    branches: [ "main", "master", "feat/*", "review/*" ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: [ "main" ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,6 +13,9 @@ permissions:
 jobs:
   test:
     name: Test & Lint (Python ${{ matrix.python-version }})
+    # Build-and-release rule: tests run locally (make test). Actions runs only on
+    # manual dispatch or commits made in the GitHub web UI.
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.committer.name == 'GitHub') }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
